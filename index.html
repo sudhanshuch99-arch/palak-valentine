@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+}
+
+.card{
+  background:white;
+  padding:30px 40px;
+  border-radius:20px;
+  text-align:center;
+  z-index:5;
+}
+
+button{
+  padding:12px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+#yes{
+  background:#ff4d6d;
+  color:white;
+}
+
+#no{
+  position:absolute;
+  background:#ccc;
+}
+
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:22px;
+  animation:up 4s linear infinite;
+}
+
+@keyframes up{
+  to{
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<div class="card">
+  <h2>Palak 💖<br>Will you be my Valentine?</h2>
+  <br>
+  <button id="yes">Okay 🥰</button>
+</div>
+
+<button id="no">No 🙄</button>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const music = document.getElementById("music");
+
+let x = 100, y = 100;
+let dx = 2, dy = 2;
+
+function moveNo(){
+  x += dx;
+  y += dy;
+
+  if(x<0 || x>window.innerWidth-100) dx*=-1;
+  if(y<0 || y>window.innerHeight-50) dy*=-1;
+
+  noBtn.style.left = x+"px";
+  noBtn.style.top = y+"px";
+
+  requestAnimationFrame(moveNo);
+}
+moveNo();
+
+noBtn.addEventListener("touchstart",()=>{x=Math.random()*300;y=Math.random()*300;});
+noBtn.addEventListener("mouseover",()=>{x=Math.random()*300;y=Math.random()*300;});
+
+yesBtn.onclick = ()=>{
+  music.play();
+  for(let i=0;i<120;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerText="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=2+Math.random()*3+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+  }
+  document.body.innerHTML="<h1 style='color:white'>Yayyy Palak 💕🎉</h1>";
+};
+</script>
+
+</body>
+</html>
